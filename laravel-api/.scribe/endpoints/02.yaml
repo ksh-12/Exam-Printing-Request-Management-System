@@ -1,0 +1,1215 @@
+name: 'Exam Printing Requests'
+description: |-
+
+  APIs for managing examination printing requests.
+  Faculty members can submit and manage their own requests.
+  Staff and Admin access depends on existing permissions.
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/exam-printing-requests
+    metadata:
+      custom: []
+      groupName: 'Exam Printing Requests'
+      groupDescription: |-
+
+        APIs for managing examination printing requests.
+        Faculty members can submit and manage their own requests.
+        Staff and Admin access depends on existing permissions.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'List Exam Printing Requests'
+      description: |-
+        Retrieve paginated examination printing requests.
+        Faculty members only see their own requests.
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      page:
+        custom: []
+        name: page
+        description: 'Page number.'
+        required: false
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      include:
+        custom: []
+        name: include
+        description: 'Optional related resource to include.'
+        required: false
+        example: faculty
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanQueryParameters:
+      page: 1
+      include: faculty
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"errors":[{"status":401,"message":"Unauthenticated.","source":""}]}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/exam-printing-requests
+    metadata:
+      custom: []
+      groupName: 'Exam Printing Requests'
+      groupDescription: |-
+
+        APIs for managing examination printing requests.
+        Faculty members can submit and manage their own requests.
+        Staff and Admin access depends on existing permissions.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Create Exam Printing Request'
+      description: |-
+        Submit a new examination printing request.
+        Faculty ownership is assigned automatically from the JWT token.
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      data:
+        custom: []
+        name: data
+        description: ''
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.type:
+        custom: []
+        name: data.type
+        description: 'The resource type.'
+        required: true
+        example: exam-printing-request
+        type: string
+        enumValues:
+          - exam-printing-request
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes:
+        custom: []
+        name: data.attributes
+        description: ''
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships:
+        custom: []
+        name: data.relationships
+        description: ''
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.userId:
+        custom: []
+        name: data.attributes.userId
+        description: ''
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.user_id:
+        custom: []
+        name: data.attributes.user_id
+        description: ''
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.facultyId:
+        custom: []
+        name: data.attributes.facultyId
+        description: ''
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.examType:
+        custom: []
+        name: data.attributes.examType
+        description: 'Type of examination. Must not be greater than 100 characters.'
+        required: true
+        example: Final
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.examTitle:
+        custom: []
+        name: data.attributes.examTitle
+        description: 'Title of the examination. Must not be greater than 255 characters.'
+        required: true
+        example: 'Platform Technology Final Examination'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.subject:
+        custom: []
+        name: data.attributes.subject
+        description: 'Subject name. Must not be greater than 255 characters.'
+        required: true
+        example: 'Platform Technology'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.program:
+        custom: []
+        name: data.attributes.program
+        description: 'Academic program. Must not be greater than 100 characters.'
+        required: true
+        example: BSIT
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.yearLevel:
+        custom: []
+        name: data.attributes.yearLevel
+        description: 'Year level of the students. Must not be greater than 100 characters.'
+        required: true
+        example: '3rd Year'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.section:
+        custom: []
+        name: data.attributes.section
+        description: 'Class section. Must not be greater than 100 characters.'
+        required: true
+        example: F3
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.examDate:
+        custom: []
+        name: data.attributes.examDate
+        description: 'Scheduled examination date (YYYY-MM-DD). Must be a valid date in the format <code>Y-m-d</code>.'
+        required: true
+        example: '2026-11-30'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.pages:
+        custom: []
+        name: data.attributes.pages
+        description: 'Number of pages per examination copy. Must be at least 1.'
+        required: true
+        example: 6
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.copies:
+        custom: []
+        name: data.attributes.copies
+        description: 'Number of copies to print. Must be at least 1.'
+        required: true
+        example: 35
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.paperSize:
+        custom: []
+        name: data.attributes.paperSize
+        description: 'Paper size. Must not be greater than 100 characters.'
+        required: true
+        example: A4
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.paperType:
+        custom: []
+        name: data.attributes.paperType
+        description: 'Paper specification. Must not be greater than 100 characters.'
+        required: true
+        example: 'Bond Paper 80gsm'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.printingMode:
+        custom: []
+        name: data.attributes.printingMode
+        description: 'Color or black-and-white printing. Must not be greater than 100 characters.'
+        required: true
+        example: 'Black and White'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.layout:
+        custom: []
+        name: data.attributes.layout
+        description: 'Page orientation. Must not be greater than 100 characters.'
+        required: true
+        example: Portrait
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.printingSides:
+        custom: []
+        name: data.attributes.printingSides
+        description: 'Single-sided or double-sided printing.'
+        required: true
+        example: single_sided
+        type: string
+        enumValues:
+          - single_sided
+          - double_sided
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.remarks:
+        custom: []
+        name: data.attributes.remarks
+        description: 'Optional printing instructions. Must not be greater than 1000 characters.'
+        required: false
+        example: 'Please print before the exam date.'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      data:
+        type: exam-printing-request
+        attributes:
+          examType: Final
+          examTitle: 'Platform Technology Final Examination'
+          subject: 'Platform Technology'
+          program: BSIT
+          yearLevel: '3rd Year'
+          section: F3
+          examDate: '2026-11-30'
+          pages: 6
+          copies: 35
+          paperSize: A4
+          paperType: 'Bond Paper 80gsm'
+          printingMode: 'Black and White'
+          layout: Portrait
+          printingSides: single_sided
+          remarks: 'Please print before the exam date.'
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 201
+        content: '{"data":{"type":"exam-printing-request","id":"229","attributes":{"status":"draft"}}}'
+        headers: []
+        description: ''
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/exam-printing-requests/{id}'
+    metadata:
+      custom: []
+      groupName: 'Exam Printing Requests'
+      groupDescription: |-
+
+        APIs for managing examination printing requests.
+        Faculty members can submit and manage their own requests.
+        Staff and Admin access depends on existing permissions.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Show Exam Printing Request'
+      description: |-
+        Retrieve an examination printing request by ID.
+        Faculty members cannot access requests belonging to other users.
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the exam printing request.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      exam_printing_request:
+        custom: []
+        name: exam_printing_request
+        description: 'The request ID.'
+        required: true
+        example: 229
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 1
+      exam_printing_request: 229
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"errors":[{"status":401,"message":"Unauthenticated.","source":""}]}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/v1/exam-printing-requests/{id}'
+    metadata:
+      custom: []
+      groupName: 'Exam Printing Requests'
+      groupDescription: |-
+
+        APIs for managing examination printing requests.
+        Faculty members can submit and manage their own requests.
+        Staff and Admin access depends on existing permissions.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Delete Exam Printing Request'
+      description: |-
+        Delete an examination printing request.
+        Faculty members may delete their own draft requests.
+        Admins may delete requests according to existing permissions.
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the exam printing request.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      exam_printing_request:
+        custom: []
+        name: exam_printing_request
+        description: 'The request ID.'
+        required: true
+        example: 229
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 1
+      exam_printing_request: 229
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"errors":[{"status":401,"message":"Unauthenticated.","source":""}]}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PUT
+    uri: 'api/v1/exam-printing-requests/{exam_printing_request_id}'
+    metadata:
+      custom: []
+      groupName: 'Exam Printing Requests'
+      groupDescription: |-
+
+        APIs for managing examination printing requests.
+        Faculty members can submit and manage their own requests.
+        Staff and Admin access depends on existing permissions.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Replace Exam Printing Request'
+      description: |-
+        Replace the editable examination printing details using PUT.
+        All required attributes must be provided.
+        Faculty ownership cannot be changed.
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      exam_printing_request_id:
+        custom: []
+        name: exam_printing_request_id
+        description: 'The ID of the exam printing request.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      exam_printing_request:
+        custom: []
+        name: exam_printing_request
+        description: 'The request ID.'
+        required: true
+        example: 229
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      exam_printing_request_id: 1
+      exam_printing_request: 229
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      data:
+        custom: []
+        name: data
+        description: ''
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.type:
+        custom: []
+        name: data.type
+        description: ''
+        required: true
+        example: exam-printing-request
+        type: string
+        enumValues:
+          - exam-printing-request
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes:
+        custom: []
+        name: data.attributes
+        description: ''
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships:
+        custom: []
+        name: data.relationships
+        description: ''
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.userId:
+        custom: []
+        name: data.attributes.userId
+        description: ''
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.user_id:
+        custom: []
+        name: data.attributes.user_id
+        description: ''
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.facultyId:
+        custom: []
+        name: data.attributes.facultyId
+        description: ''
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.examType:
+        custom: []
+        name: data.attributes.examType
+        description: 'Must not be greater than 100 characters.'
+        required: true
+        example: b
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.examTitle:
+        custom: []
+        name: data.attributes.examTitle
+        description: 'Must not be greater than 255 characters.'
+        required: true
+        example: 'n'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.subject:
+        custom: []
+        name: data.attributes.subject
+        description: 'Must not be greater than 255 characters.'
+        required: true
+        example: g
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.program:
+        custom: []
+        name: data.attributes.program
+        description: 'Must not be greater than 100 characters.'
+        required: true
+        example: z
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.yearLevel:
+        custom: []
+        name: data.attributes.yearLevel
+        description: 'Must not be greater than 100 characters.'
+        required: true
+        example: m
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.section:
+        custom: []
+        name: data.attributes.section
+        description: 'Must not be greater than 100 characters.'
+        required: true
+        example: i
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.examDate:
+        custom: []
+        name: data.attributes.examDate
+        description: 'Must be a valid date in the format <code>Y-m-d</code>.'
+        required: true
+        example: '2026-10-26'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.pages:
+        custom: []
+        name: data.attributes.pages
+        description: 'Must be at least 1.'
+        required: true
+        example: 43
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.copies:
+        custom: []
+        name: data.attributes.copies
+        description: 'Must be at least 1.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.paperSize:
+        custom: []
+        name: data.attributes.paperSize
+        description: 'Must not be greater than 100 characters.'
+        required: true
+        example: d
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.paperType:
+        custom: []
+        name: data.attributes.paperType
+        description: 'Must not be greater than 100 characters.'
+        required: true
+        example: l
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.printingMode:
+        custom: []
+        name: data.attributes.printingMode
+        description: 'Must not be greater than 100 characters.'
+        required: true
+        example: j
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.layout:
+        custom: []
+        name: data.attributes.layout
+        description: 'Must not be greater than 100 characters.'
+        required: true
+        example: 'n'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.printingSides:
+        custom: []
+        name: data.attributes.printingSides
+        description: ''
+        required: true
+        example: double_sided
+        type: string
+        enumValues:
+          - single_sided
+          - double_sided
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.remarks:
+        custom: []
+        name: data.attributes.remarks
+        description: 'Must not be greater than 1000 characters.'
+        required: false
+        example: i
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      data:
+        type: exam-printing-request
+        attributes:
+          examType: b
+          examTitle: 'n'
+          subject: g
+          program: z
+          yearLevel: m
+          section: i
+          examDate: '2026-10-26'
+          pages: 43
+          copies: 16
+          paperSize: d
+          paperType: l
+          printingMode: j
+          layout: 'n'
+          printingSides: double_sided
+          remarks: i
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"errors":[{"status":401,"message":"Unauthenticated.","source":""}]}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PATCH
+    uri: 'api/v1/exam-printing-requests/{exam_printing_request_id}'
+    metadata:
+      custom: []
+      groupName: 'Exam Printing Requests'
+      groupDescription: |-
+
+        APIs for managing examination printing requests.
+        Faculty members can submit and manage their own requests.
+        Staff and Admin access depends on existing permissions.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Update Exam Printing Request'
+      description: |-
+        Partially update an examination printing request using PATCH.
+        Existing authorization policies control who can update a request.
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      exam_printing_request_id:
+        custom: []
+        name: exam_printing_request_id
+        description: 'The ID of the exam printing request.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      exam_printing_request:
+        custom: []
+        name: exam_printing_request
+        description: 'The request ID.'
+        required: true
+        example: 229
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      exam_printing_request_id: 1
+      exam_printing_request: 229
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      data:
+        custom: []
+        name: data
+        description: ''
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.type:
+        custom: []
+        name: data.type
+        description: 'The resource type, if provided.'
+        required: false
+        example: exam-printing-request
+        type: string
+        enumValues:
+          - exam-printing-request
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes:
+        custom: []
+        name: data.attributes
+        description: 'Must have at least 1 items.'
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships:
+        custom: []
+        name: data.relationships
+        description: ''
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.userId:
+        custom: []
+        name: data.attributes.userId
+        description: ''
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.user_id:
+        custom: []
+        name: data.attributes.user_id
+        description: ''
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.facultyId:
+        custom: []
+        name: data.attributes.facultyId
+        description: ''
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.examType:
+        custom: []
+        name: data.attributes.examType
+        description: 'Updated examination type. Must not be greater than 100 characters.'
+        required: false
+        example: Final
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.examTitle:
+        custom: []
+        name: data.attributes.examTitle
+        description: 'Updated examination title. Must not be greater than 255 characters.'
+        required: false
+        example: 'Networking 2 Final Examination'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.subject:
+        custom: []
+        name: data.attributes.subject
+        description: 'Updated subject. Must not be greater than 255 characters.'
+        required: false
+        example: 'Networking 2'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.program:
+        custom: []
+        name: data.attributes.program
+        description: 'Updated academic program. Must not be greater than 100 characters.'
+        required: false
+        example: BSIT
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.yearLevel:
+        custom: []
+        name: data.attributes.yearLevel
+        description: 'Updated year level. Must not be greater than 100 characters.'
+        required: false
+        example: '3rd Year'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.section:
+        custom: []
+        name: data.attributes.section
+        description: 'Updated class section. Must not be greater than 100 characters.'
+        required: false
+        example: F3
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.examDate:
+        custom: []
+        name: data.attributes.examDate
+        description: 'Updated examination date (YYYY-MM-DD). Must be a valid date in the format <code>Y-m-d</code>.'
+        required: false
+        example: '2026-12-15'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.pages:
+        custom: []
+        name: data.attributes.pages
+        description: 'Updated number of pages. Must be at least 1.'
+        required: false
+        example: 8
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.copies:
+        custom: []
+        name: data.attributes.copies
+        description: 'Updated number of copies. Must be at least 1.'
+        required: false
+        example: 50
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.paperSize:
+        custom: []
+        name: data.attributes.paperSize
+        description: 'Updated paper size. Must not be greater than 100 characters.'
+        required: false
+        example: A4
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.paperType:
+        custom: []
+        name: data.attributes.paperType
+        description: 'Updated paper specification. Must not be greater than 100 characters.'
+        required: false
+        example: 'Bond Paper 80gsm'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.printingMode:
+        custom: []
+        name: data.attributes.printingMode
+        description: 'Updated printing mode. Must not be greater than 100 characters.'
+        required: false
+        example: 'Black and White'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.layout:
+        custom: []
+        name: data.attributes.layout
+        description: 'Updated page orientation. Must not be greater than 100 characters.'
+        required: false
+        example: Portrait
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.printingSides:
+        custom: []
+        name: data.attributes.printingSides
+        description: 'Updated printing sides.'
+        required: false
+        example: double_sided
+        type: string
+        enumValues:
+          - single_sided
+          - double_sided
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.remarks:
+        custom: []
+        name: data.attributes.remarks
+        description: 'Optional updated instructions. Must not be greater than 1000 characters.'
+        required: false
+        example: 'Print 50 copies.'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      data:
+        type: exam-printing-request
+        attributes:
+          examType: Final
+          examTitle: 'Networking 2 Final Examination'
+          subject: 'Networking 2'
+          program: BSIT
+          yearLevel: '3rd Year'
+          section: F3
+          examDate: '2026-12-15'
+          pages: 8
+          copies: 50
+          paperSize: A4
+          paperType: 'Bond Paper 80gsm'
+          printingMode: 'Black and White'
+          layout: Portrait
+          printingSides: double_sided
+          remarks: 'Print 50 copies.'
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"errors":[{"status":401,"message":"Unauthenticated.","source":""}]}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null

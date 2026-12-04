@@ -1,0 +1,36 @@
+.env
+.env.*
+!.env.example
+node_modules/
+vendor/
+*.log
+backups/
+storage-logs/
+EPRMS-git-backup/
+expo-web-deploy.zip
+expo-app/.expo/
+expo-app/dist/
+expo-app/web-build/
+laravel-api/storage/logs/
+laravel-api/bootstrap/cache/
+
+
+# Windows reserved filenames
+nul
+**/nul
+
+# Local Devin configuration
+.devin/config.local.json
+# Production secrets and local configuration
+deploy/laravel.env.production
+deploy/upload/laravel.env.production
+scripts/ngrok-url.txt
+
+# Python generated files
+**/__pycache__/
+*.pyc
+omr-service/tmp/
+
+# Windows reserved filename
+nul
+**/nul

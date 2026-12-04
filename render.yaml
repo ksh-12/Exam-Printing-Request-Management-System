@@ -1,0 +1,15 @@
+# Render.com blueprint — deploys the OMR service as a free-tier Docker web
+# service. Push the repo to GitHub, then in Render: New > Blueprint > pick repo.
+# After deploy, copy the service URL (https://<name>.onrender.com) and set it as
+# OMR_SERVICE_URL in the Laravel .env on Hostinger, plus the same
+# OMR_SERVICE_TOKEN value on both sides.
+services:
+  - type: web
+    name: eprms-omr
+    runtime: docker
+    rootDir: omr-service
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: OMR_SERVICE_TOKEN
+        generateValue: true

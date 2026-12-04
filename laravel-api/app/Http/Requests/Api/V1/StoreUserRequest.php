@@ -1,0 +1,62 @@
+<?php
+
+namespace App\Http\Requests\Api\V1;
+
+use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class StoreUserRequest extends BaseUserRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return $this->user('api') !== null;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        return [
+            'data' => ['required', 'array'],
+            'data.type' => ['sometimes', 'required', 'in:user'],
+
+            'data.attributes' => [
+                'required',
+                self::ALLOWED_ATTRIBUTES,
+            ],
+
+            'data.attributes.name' => [
+                'required',
+                'string',
+                'max:255',
+            ],
+
+            'data.attributes.email' => [
+                'required',
+                'email',
+                'max:255',
+                'unique:users,email',
+            ],
+
+            'data.attributes.role' => [
+                'required',
+                'in:faculty,staff,admin',
+            ],
+
+            'data.attributes.password' => [
+                'required',
+                'string',
+                'min:8',
+            ],
+
+            'data.relationships' => ['missing'],
+        ] + $this->profileRules();
+    }
+}

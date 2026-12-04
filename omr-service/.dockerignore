@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+tests/
+demo_sheets*.py
+demo_sheets*.json
+*.pyc
+Dockerfile
+.dockerignore
